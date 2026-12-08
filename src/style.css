@@ -370,7 +370,10 @@ body { width: 100%; height: 100dvh; background: #071a42; font-family: "Trebuchet
 .online-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; margin: 4px 0 17px; }
 .online-podium[hidden], .online-board-head[hidden] { display: none; }
 .online-podium-card { display: grid; min-width: 0; min-height: 174px; align-content: start; justify-items: center; padding: 15px 12px 13px; border: 1px solid rgba(173,207,225,.2); border-radius: 16px; text-align: center; background: linear-gradient(155deg, rgba(22,65,94,.88), rgba(6,28,49,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 18px rgba(0,0,0,.16); }
+.online-podium-card.is-you { position: relative; border-color: rgba(255,221,133,.82); background: radial-gradient(ellipse at 50% 0, rgba(223,177,80,.25), transparent 72%), linear-gradient(155deg, rgba(42,74,91,.96), rgba(8,34,52,.98)); box-shadow: inset 0 0 0 1px rgba(255,224,147,.16), 0 0 22px rgba(225,177,75,.15), 0 8px 18px rgba(0,0,0,.18); }
+.podium-you-badge { position: absolute; top: 10px; right: 10px; padding: 4px 8px; border: 1px solid rgba(255,225,151,.55); border-radius: 999px; color: #fff0bd; background: linear-gradient(135deg, rgba(151,105,36,.82), rgba(87,65,34,.82)); font: 900 8px 'Nunito Sans', Arial, sans-serif; letter-spacing: .12em; line-height: 1; box-shadow: 0 2px 9px rgba(0,0,0,.2); }
 .online-podium-card.is-rank-1 { order: 2; min-height: 196px; border-color: rgba(255,220,131,.62); background: radial-gradient(ellipse at 50% 0, rgba(202,151,59,.26), transparent 70%), linear-gradient(155deg, #38526a, #102e49 74%); box-shadow: inset 0 1px 0 rgba(255,242,196,.14), 0 10px 24px rgba(0,0,0,.22); }
+.online-podium-card.is-rank-1.is-you { border-color: rgba(255,224,144,.95); background: radial-gradient(ellipse at 50% 0, rgba(235,184,76,.4), transparent 72%), linear-gradient(155deg, #455d6d, #153650 74%); box-shadow: inset 0 0 0 1px rgba(255,232,169,.22), 0 0 26px rgba(239,190,80,.2), 0 10px 24px rgba(0,0,0,.22); }
 .online-podium-card.is-rank-2 { order: 1; }
 .online-podium-card.is-rank-3 { order: 3; }
 .online-podium[data-count="1"] { grid-template-columns: minmax(240px, 340px); justify-content: center; }
@@ -391,8 +394,11 @@ body { width: 100%; height: 100dvh; background: #071a42; font-family: "Trebuchet
 .online-board-head { margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(193,214,226,.15); }
 .online-board-list { gap: 7px; }
 .online-board-row { min-height: 50px; border-color: rgba(179,208,228,.14); border-radius: 11px; background: linear-gradient(100deg, rgba(15,47,69,.78), rgba(5,25,44,.78)); transition: border-color .15s ease, transform .15s ease, background .15s ease; }
+.online-board-row.is-you { border-color: rgba(255,221,133,.78); background: linear-gradient(100deg, rgba(119,88,39,.38), rgba(14,48,66,.9)); box-shadow: inset 0 0 0 1px rgba(255,224,147,.1), 0 0 14px rgba(225,177,75,.1); }
 .online-board-row:hover { transform: translateY(-1px); border-color: rgba(209,190,139,.38); background: linear-gradient(100deg, rgba(24,59,80,.9), rgba(7,31,51,.9)); }
+.online-board-row.is-you:hover { border-color: rgba(255,225,151,.9); background: linear-gradient(100deg, rgba(140,102,44,.46), rgba(18,57,76,.95)); }
 .online-board-row .online-board-player b { display: grid; width: 27px; height: 27px; flex: 0 0 27px; place-items: center; border: 1px solid rgba(175,204,221,.16); border-radius: 8px; color: #b1c4d0; background: rgba(3,20,37,.5); }
+.online-board-you-badge { flex: 0 0 auto; padding: 4px 7px; border: 1px solid rgba(255,225,151,.48); border-radius: 999px; color: #fff0bd; background: rgba(132,94,34,.5); font: 900 8px 'Nunito Sans', Arial, sans-serif; letter-spacing: .1em; line-height: 1; }
 .online-board-notice { text-align: center; }
 .player-profile-card { display: flex; align-items: center; gap: 15px; margin-top: 18px; padding: 17px; border: 1px solid rgba(238,210,151,.32); border-radius: 16px; background: radial-gradient(ellipse at 0 0, rgba(68,130,155,.22), transparent 65%), linear-gradient(120deg, rgba(15,55,78,.88), rgba(5,28,49,.88)); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
 .player-profile-avatar { display: grid; width: 66px; height: 66px; flex: 0 0 66px; place-items: center; overflow: hidden; border: 1px solid rgba(236,207,139,.46); border-radius: 18px; background: rgba(3,20,38,.6); }
@@ -593,6 +599,8 @@ body { width: 100%; height: 100dvh; background: #071a42; font-family: "Trebuchet
   .online-podium { grid-template-columns: 1fr; gap: 7px; margin-bottom: 12px; }
   .online-podium[data-count="1"], .online-podium[data-count="2"] { grid-template-columns: 1fr; }
   .online-podium-card, .online-podium-card.is-rank-1 { min-height: 0; grid-template-columns: 32px 38px minmax(0, 1fr) auto; align-items: center; justify-items: stretch; gap: 8px; padding: 9px 10px; text-align: left; }
+  .online-podium-card.is-you { padding-top: 26px; }
+  .podium-you-badge { top: 5px; right: 8px; padding: 3px 7px; font-size: 7px; }
   .online-podium-card.is-rank-1 { order: 1; }
   .online-podium-card.is-rank-2 { order: 2; }
   .online-podium-card.is-rank-3 { order: 3; }

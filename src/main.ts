@@ -1194,7 +1194,8 @@ class HeistScene extends Phaser.Scene {
       head.hidden = remaining.length === 0;
       remaining.forEach((entry: LeaderboardEntry, index: number) => {
         const row = document.createElement('li');
-        row.className = 'online-board-row';
+        const isCurrentPlayer = Boolean(this.online.user && this.online.username && entry.username.toLowerCase() === this.online.username.toLowerCase());
+        row.className = `online-board-row${isCurrentPlayer ? ' is-you' : ''}`;
         const player = document.createElement('span');
         player.className = 'online-board-player';
         const rank = document.createElement('b');
@@ -1202,6 +1203,13 @@ class HeistScene extends Phaser.Scene {
         const name = document.createElement('strong');
         name.textContent = entry.username;
         player.append(rank, name);
+        if (isCurrentPlayer) {
+          const youBadge = document.createElement('span');
+          youBadge.className = 'online-board-you-badge';
+          youBadge.textContent = 'YOU';
+          youBadge.setAttribute('aria-label', 'Your leaderboard position');
+          player.append(youBadge);
+        }
         const score = document.createElement('b');
         score.className = 'online-board-score';
         score.textContent = entry.score.toLocaleString();
@@ -1219,7 +1227,15 @@ class HeistScene extends Phaser.Scene {
 
   private createLeaderboardPodiumCard(entry: LeaderboardEntry, rank: number) {
     const card = document.createElement('article');
-    card.className = `online-podium-card is-rank-${rank}`;
+    const isCurrentPlayer = Boolean(this.online.user && this.online.username && entry.username.toLocaleLowerCase() === this.online.username.toLocaleLowerCase());
+    card.className = `online-podium-card is-rank-${rank}${isCurrentPlayer ? ' is-you' : ''}`;
+    if (isCurrentPlayer) {
+      const youBadge = document.createElement('span');
+      youBadge.className = 'podium-you-badge';
+      youBadge.textContent = 'YOU';
+      youBadge.setAttribute('aria-label', 'Your leaderboard position');
+      card.append(youBadge);
+    }
     const rankLabel = document.createElement('span');
     rankLabel.className = 'podium-rank-label';
     rankLabel.textContent = rank === 1 ? 'LEVEL CHAMPION' : rank === 2 ? 'RUNNER UP' : 'THIRD PLACE';
